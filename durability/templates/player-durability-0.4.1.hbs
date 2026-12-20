@@ -1,0 +1,25 @@
+<section class="ads-player-content">
+  {{#if allowed}}
+  <header class="ads-player-heading"><h2>{{name}}</h2><p>Tracked equipment ({{count}}) · Read only</p></header>
+  <div class="ads-player-scroll">
+  {{#if hasItems}}
+    {{#each rows}}
+    <article class="ads-player-row" data-level="{{level}}">
+      <img src="{{img}}" alt="" width="44" height="44">
+      <div class="ads-player-details">
+        <h3>{{name}}</h3>
+        <div class="ads-player-meta"><strong>{{label}}</strong><span>Durability {{current}} / {{max}}</span></div>
+        <progress value="{{current}}" max="{{max}}" aria-label="Durability"></progress>
+        <p>{{penalty}}</p>
+      </div>
+    </article>
+    {{/each}}
+  {{else}}
+    <p class="ads-player-empty">No tracked equipment. Ask your GM to enable tracking on an item.</p>
+  {{/if}}
+  </div>
+  {{else}}
+  <p class="ads-player-empty">You do not have permission to view this equipment.</p>
+  {{/if}}
+  <footer><button type="button" data-ads-close><i class="fa-solid fa-check"></i> Close</button></footer>
+</section>
